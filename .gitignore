@@ -1,0 +1,25 @@
+# 环境变量（隐私核心）
+.env
+.env.local
+
+# 聊天会话记录（隐私）
+sessions/
+
+# RAG向量数据库（本地生成）
+chroma_db/
+
+# 本地知识库文件
+docs/
+
+# Python 缓存
+__pycache__/
+*.pyc
+*.pyo
+
+# 虚拟环境
+venv/
+env/
+
+# 系统文件
+.DS_Store
+*.log

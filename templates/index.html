@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>智谱AI智能助手</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "PingFang SC", "Microsoft YaHei", "Segoe UI", sans-serif;
+        }
+
+        body {
+            background: #F5F7FA;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 900px;
+            height: 90vh;
+            background: #FFFFFF;
+            border-radius: 16px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        /* 官方头部样式 */
+        .chat-header {
+            padding: 20px 24px;
+            background: #165DFF;
+            color: #FFFFFF;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .chat-header h1 {
+            font-size: 20px;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+
+        .chat-header i {
+            font-size: 22px;
+        }
+
+        /* 聊天区域 */
+        .chat-container {
+            flex: 1;
+            padding: 24px;
+            overflow-y: auto;
+            background: #FAFAFC;
+        }
+
+        /* 滚动条美化 */
+        .chat-container::-webkit-scrollbar {
+            width: 5px;
+        }
+
+        .chat-container::-webkit-scrollbar-thumb {
+            background: #D0D7E3;
+            border-radius: 10px;
+        }
+
+        /* 消息样式 */
+        .message {
+            display: flex;
+            margin-bottom: 20px;
+            animation: msgSlide 0.3s ease forwards;
+        }
+
+        @keyframes msgSlide {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* 用户消息 */
+        .user-message {
+            justify-content: flex-end;
+        }
+
+        .user-message .msg-bubble {
+            background: #165DFF;
+            color: #fff;
+            border-radius: 18px 18px 4px 18px;
+            padding: 12px 16px;
+            max-width: 70%;
+            line-height: 1.6;
+            font-size: 15px;
+        }
+
+        /* AI消息 */
+        .ai-message {
+            justify-content: flex-start;
+        }
+
+        .ai-message .msg-bubble {
+            background: #FFFFFF;
+            color: #333333;
+            border: 1px solid #E5E6EB;
+            border-radius: 18px 18px 18px 4px;
+            padding: 12px 16px;
+            max-width: 70%;
+            line-height: 1.6;
+            font-size: 15px;
+            white-space: pre-line;
+        }
+
+        /* 输入区域 */
+        .input-area {
+            padding: 16px 24px;
+            border-top: 1px solid #E5E6EB;
+            background: #FFFFFF;
+            display: flex;
+            gap: 12px;
+            align-items: center;
+        }
+
+        #userInput {
+            flex: 1;
+            height: 48px;
+            padding: 0 18px;
+            border: 1px solid #E5E6EB;
+            border-radius: 24px;
+            outline: none;
+            font-size: 15px;
+            transition: all 0.2s;
+        }
+
+        #userInput:focus {
+            border-color: #165DFF;
+            box-shadow: 0 0 0 2px rgba(22, 93, 255, 0.1);
+        }
+
+        .send-btn {
+            width: 80px;
+            height: 48px;
+            background: #165DFF;
+            color: #fff;
+            border: none;
+            border-radius: 24px;
+            font-size: 15px;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .send-btn:hover {
+            background: #0E42D2;
+        }
+
+        /* 加载状态 */
+        .loading {
+            text-align: center;
+            padding: 10px;
+            color: #666;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- 头部 -->
+        <div class="chat-header">
+            <i>🤖</i>
+            <h1>智谱AI智能助手</h1>
+        </div>
+
+        <!-- 聊天内容区 -->
+        <div class="chat-container" id="chatBox"></div>
+
+        <!-- 输入框 -->
+        <div class="input-area">
+            <input type="text" id="userInput" placeholder="请输入您的问题...">
+            <button class="send-btn" onclick="sendMessage()">发送</button>
+        </div>
+    </div>
+
+    <script>
+        const chatBox = document.getElementById('chatBox');
+        const userInput = document.getElementById('userInput');
+
+        // 发送消息
+        function sendMessage() {
+            const content = userInput.value.trim();
+            if (!content) return;
+
+            // 渲染用户消息
+            addMessage('user', content);
+            userInput.value = '';
+            showLoading();
+
+            // 请求接口
+            fetch('/chat', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ msg: content })
+            })
+            .then(res => res.json())
+            .then(data => {
+                hideLoading();
+                addMessage('ai', data.answer);
+            })
+            .catch(err => {
+                hideLoading();
+                addMessage('ai', '服务异常，请稍后重试');
+            });
+        }
+
+        // 添加消息
+        function addMessage(role, text) {
+            const div = document.createElement('div');
+            div.className = `message ${role}-message`;
+            div.innerHTML = `<div class="msg-bubble">${text}</div>`;
+            chatBox.appendChild(div);
+            chatBox.scrollTop = chatBox.scrollHeight;
+        }
+
+        // 加载动画
+        function showLoading() {
+            const load = document.createElement('div');
+            load.className = 'loading';
+            load.id = 'loading';
+            load.textContent = 'AI思考中...';
+            chatBox.appendChild(load);
+            chatBox.scrollTop = chatBox.scrollHeight;
+        }
+
+        function hideLoading() {
+            const load = document.getElementById('loading');
+            load && load.remove();
+        }
+
+        // 回车发送
+        userInput.addEventListener('keydown', e => {
+            e.key === 'Enter' && sendMessage();
+        });
+    </script>
+</body>
+</html>
