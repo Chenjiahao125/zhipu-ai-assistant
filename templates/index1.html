@@ -2,50 +2,168 @@
 <html lang="zh-CN">
 <head>
     <meta charset="UTF-8">
-    <title>智谱AI助手</title>
+    <title>知禾 - 智能AI助手</title>
     <style>
         * {margin: 0;padding: 0;box-sizing: border-box;font-family: "PingFang SC", "Microsoft YaHei", sans-serif;}
         body {background: #f7f8fa;height: 100vh;display: flex;overflow: hidden;}
 
         /* 左侧侧边栏 */
         .sidebar {width: 260px;background: #f7f8fa;border-right: 1px solid #e5e6eb;display: flex;flex-direction: column;padding: 12px;}
-        .new-chat-btn {width: 100%;height: 44px;background: #165DFF;color: #fff;border: none;border-radius: 8px;font-size: 15px;font-weight: 500;cursor: pointer;margin-bottom: 12px;display: flex;align-items: center;justify-content: center;}
-        .new-chat-btn:hover {background: #0E42D2;}
+
+        /* 🔥 知禾品牌LOGO区域 */
+        .brand-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 16px 12px;
+            margin-bottom: 12px;
+            border-bottom: 1px solid #e5e6eb;
+        }
+        .brand-logo {
+            width: 36px;
+            height: 36px;
+            background: linear-gradient(135deg, #165DFF, #0E42D2);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 20px;
+        }
+        .brand-name {
+            font-size: 20px;
+            font-weight: 600;
+            color: #1d2129;
+            letter-spacing: 1px;
+        }
+
+        .new-chat-btn {
+            width: 100%;height: 44px;
+            background: linear-gradient(135deg, #165DFF, #0E42D2);
+            color: #fff;border: none;
+            border-radius: 10px;
+            font-size: 15px;font-weight: 500;
+            cursor: pointer;
+            margin-bottom: 12px;
+            display: flex;align-items: center;justify-content: center;
+            transition: all 0.2s;
+            box-shadow: 0 2px 8px rgba(22,93,255,0.2);
+        }
+        .new-chat-btn:hover {transform: translateY(-1px);}
         .session-list {flex: 1;overflow-y: auto;}
-        .session-item {display: flex;align-items: center;justify-content: space-between;padding: 10px 12px;border-radius: 8px;cursor: pointer;margin-bottom: 4px;transition: background 0.2s;}
-        .session-item:hover {background: #e8f3ff;}
-        .session-item.active {background: #e8f3ff;}
+        .session-item {
+            display: flex;align-items: center;justify-content: space-between;
+            padding: 12px 14px;
+            border-radius: 10px;
+            cursor: pointer;
+            margin-bottom: 6px;
+            transition: all 0.2s ease;
+        }
+        .session-item:hover {background: #e8f3ff;transform: translateX(2px);}
+        .session-item.active {background: #e8f3ff;box-shadow: 0 1px 3px rgba(22,93,255,0.1);}
         .session-name {flex: 1;overflow: hidden;text-overflow: ellipsis;white-space: nowrap;font-size: 14px;color: #1d2129;}
-        .delete-btn {width: 20px;height: 20px;border-radius: 50%;border: none;background: transparent;color: #86909c;font-size: 16px;cursor: pointer;display: none;align-items: center;justify-content: center;}
+        .delete-btn {
+            width: 22px;height: 22px;
+            border-radius: 50%;border: none;
+            background: transparent;
+            color: #86909c;font-size: 16px;
+            cursor: pointer;display: none;
+            align-items: center;justify-content: center;
+            transition: all 0.2s;
+        }
         .session-item:hover .delete-btn {display: flex;}
-        .delete-btn:hover {color: #f53f3f;background: #fef0f0;}
+        .delete-btn:hover {color: #f53f3f;background: #fef0f0;transform: scale(1.1);}
 
         /* 右侧聊天区 */
         .chat-container {flex: 1;display: flex;flex-direction: column;background: #fff;}
-        .chat-header {height: 60px;border-bottom: 1px solid #e5e6eb;display: flex;align-items: center;justify-content: space-between;padding: 0 24px;}
+        .chat-header {
+            height: 60px;
+            border-bottom: 1px solid #e5e6eb;
+            display: flex;align-items: center;justify-content: space-between;
+            padding: 0 24px;
+            background: #fff;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.03);
+        }
         .chat-header h1 {font-size: 18px;font-weight: 500;color: #1d2129;}
-        .header-btn {padding: 6px 14px;background: #fff;border: 1px solid #e5e6eb;border-radius: 8px;color: #4e5969;cursor: pointer;margin-left: 8px;transition: all 0.2s;}
-        .header-btn:hover {border-color: #165DFF;color: #165DFF;}
+        .header-btn {
+            padding: 7px 16px;
+            background: #fff;
+            border: 1px solid #e5e6eb;
+            border-radius: 8px;
+            color: #4e5969;
+            cursor: pointer;
+            margin-left: 8px;
+            transition: all 0.2s;
+        }
+        .header-btn:hover {border-color: #165DFF;color: #165DFF;transform: translateY(-1px);}
 
         .chat-box {flex: 1;padding: 24px;overflow-y: auto;background: #fafbfc;}
         .message {display: flex;gap: 12px;margin-bottom: 20px;max-width: 80%;}
         .user-message {margin-left: auto;flex-direction: row-reverse;}
         .ai-message {margin-right: auto;}
-        .avatar {width: 40px;height: 40px;border-radius: 50%;display: flex;align-items: center;justify-content: center;font-size: 20px;flex-shrink: 0;}
-        .ai-avatar {background: #165DFF;color: #fff;}
+        .avatar {
+            width: 40px;height: 40px;
+            border-radius: 50%;
+            display: flex;align-items: center;justify-content: center;
+            font-size: 20px;flex-shrink: 0;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.08);
+        }
+        .ai-avatar {background: linear-gradient(135deg, #165DFF, #0E42DF);color: #fff;}
         .user-avatar {background: #e5e6eb;color: #4e5969;}
-        .bubble {padding: 12px 16px;border-radius: 12px;line-height: 1.6;font-size: 15px;word-wrap: break-word;}
-        .user-message .bubble {background: #165DFF;color: #fff;border-bottom-right-radius: 4px;}
-        .ai-message .bubble {background: #fff;border: 1px solid #e5e6eb;border-bottom-left-radius: 4px;color: #1d2129;}
+        .bubble {
+            padding: 14px 18px;
+            border-radius: 14px;
+            line-height: 1.6;
+            font-size: 15px;
+            word-wrap: break-word;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+        }
+        .user-message .bubble {background: #165DFF;color: #fff;border-bottom-right-radius: 6px;}
+        .ai-message .bubble {background: #fff;border: 1px solid #e5e6eb;border-bottom-left-radius: 6px;color: #1d2129;}
 
-        .input-area {height: 72px;border-top: 1px solid #e5e6eb;display: flex;align-items: center;padding: 0 24px;gap: 12px;background: #fff;}
+        .input-area {
+            height: 72px;
+            border-top: 1px solid #e5e6eb;
+            display: flex;align-items: center;
+            padding: 0 24px;gap: 12px;
+            background: #fff;
+        }
         /* 语音播报开关按钮 */
-        .voice-switch-btn {width: 44px;height: 44px;border-radius: 50%;border: 1px solid #e5e6eb;background: #fff;color: #165DFF;font-size: 18px;cursor: pointer;}
-        .voice-switch-btn.active {background: #f53f3f;color: #fff;}
-        #inputText {flex: 1;height: 44px;padding: 0 16px;border: 1px solid #e5e6eb;border-radius: 22px;outline: none;font-size: 15px;}
-        #inputText:focus {border-color: #165DFF;box-shadow: 0 0 0 2px rgba(22, 93, 255, 0.1);}
-        .send-btn {width: 44px;height: 44px;border-radius: 50%;border: none;background: #165DFF;color: #fff;font-size: 18px;cursor: pointer;flex-shrink: 0;}
-        .send-btn:hover {background: #0E42D2;}
+        .voice-switch-btn {
+            width: 44px;height: 44px;
+            border-radius: 50%;
+            border: 1px solid #e5e6eb;
+            background: #fff;
+            color: #165DFF;
+            font-size: 18px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .voice-switch-btn.active {background: #f53f3f;color: #fff;border-color: #f53f3f;}
+        .voice-switch-btn:hover {transform: scale(1.05);}
+        #inputText {
+            flex: 1;height: 46px;
+            padding: 0 18px;
+            border: 1px solid #e5e6eb;
+            border-radius: 23px;
+            outline: none;
+            font-size: 15px;
+            transition: all 0.2s;
+        }
+        #inputText:focus {border-color: #165DFF;box-shadow: 0 0 0 3px rgba(22, 93, 255, 0.1);}
+        .send-btn {
+            width: 46px;height: 46px;
+            border-radius: 50%;
+            border: none;
+            background: linear-gradient(135deg, #165DFF, #0E42D2);
+            color: #fff;
+            font-size: 18px;
+            cursor: pointer;
+            flex-shrink: 0;
+            transition: all 0.2s;
+            box-shadow: 0 2px 8px rgba(22,93,255,0.2);
+        }
+        .send-btn:hover {transform: scale(1.05);}
 
         .loading {text-align: center;color: #86909c;padding: 10px;font-size: 14px;}
     </style>
@@ -53,6 +171,11 @@
 <body>
 <!-- 左侧侧边栏 -->
 <aside class="sidebar">
+    <!-- 🔥 知禾品牌LOGO -->
+    <div class="brand-header">
+        <div class="brand-logo">🤖</div>
+        <div class="brand-name">知禾</div>
+    </div>
     <button class="new-chat-btn" id="newChatBtn">+ 新对话</button>
     <div class="session-list" id="sessionList"></div>
 </aside>
@@ -68,7 +191,6 @@
     </header>
     <div class="chat-box" id="chatBox"></div>
     <div class="input-area">
-        <!-- 语音播报开关（仅控制AI朗读，无麦克风） -->
         <button class="voice-switch-btn" id="voiceSwitch">🔊</button>
         <input id="inputText" placeholder="输入问题..." maxlength="200">
         <button class="send-btn" id="sendBtn">➤</button>
@@ -79,7 +201,6 @@
     // 全局变量
     let currentSessionId = null;
     let currentSessionName = "新对话";
-    // 语音播报开关（默认开启）
     let voiceEnabled = true;
     const voiceSwitch = document.getElementById("voiceSwitch");
     const chatBox = document.getElementById("chatBox");
@@ -87,9 +208,13 @@
     const sessionList = document.getElementById("sessionList");
     const currentSessionNameEl = document.getElementById("currentSessionName");
 
-    // 语音播报开关点击事件
+    // 🔥 语音开关：关闭立刻停止所有朗读
     voiceSwitch.addEventListener("click", () => {
         voiceEnabled = !voiceEnabled;
+        // 关闭语音 → 强制终止正在朗读的声音
+        if(!voiceEnabled){
+            window.speechSynthesis.cancel();
+        }
         voiceSwitch.classList.toggle("active", !voiceEnabled);
         voiceSwitch.textContent = voiceEnabled ? "🔊" : "🔇";
     });
@@ -195,7 +320,7 @@
 
         const loading = document.createElement("div");
         loading.className = "loading";
-        loading.textContent = "AI思考中...";
+        loading.textContent = "知禾思考中...";
         chatBox.appendChild(loading);
 
         try {
@@ -219,8 +344,10 @@
                 chatBox.scrollTop = chatBox.scrollHeight;
             }
 
-            // 语音播报（开关控制）
-            if (voiceEnabled) speakText(fullText);
+            // 🔥 关键判断：只有开启语音才朗读
+            if (voiceEnabled) {
+                speakText(fullText);
+            }
             await loadSessionList();
         } catch (e) {
             alert("发送失败");
@@ -229,8 +356,10 @@
         }
     }
 
-    // 仅保留语音播报，无麦克风
+    // 语音播报
     function speakText(text) {
+        // 先停止残留语音
+        window.speechSynthesis.cancel();
         const synth = window.speechSynthesis;
         const utter = new SpeechSynthesisUtterance(text);
         utter.lang = "zh-CN";

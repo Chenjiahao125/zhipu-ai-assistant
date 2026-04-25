@@ -1,10 +1,15 @@
-# ==========================================================
-# ✅ 项目名称：智谱AI智能助手【豆包同款多会话终极版】
-# ✅ 文件名：ai_assistant.py
-# ✅ 前端模板：index1.html（你提供的精美界面）
-# ✅ 修复：隐私泄露 | 消息重复 | Agent重复创建 | RAG不生效
-# ✅ 功能：登录验证 | RAG知识库 | Agent工具 | 语音播报/输入
-# ==========================================================
+# ==============================================================================
+#  @Project        : 知禾 - 智谱GLM私有化RAG智能对话系统
+#  @FileName       : ai_assistant.py
+#  @Version        : v2.0 企业正式版
+#  @Description    : 基于LangChain+Flask构建的私有化多会话AI助手
+#                    集成RAG知识库、智能工具、用户认证、流式对话
+#  @Author         : 知禾AI开发团队
+#  @TechStack      : Flask | LangChain | Chroma | 智谱GLM-4 | Python
+#  @CoreFunctions  : 用户登录认证 | 多会话隔离管理 | 全格式文档RAG检索
+#                    智能Agent工具调用 | 语音播报控制 | 本地私有化部署
+#  @Optimization   : 全局Agent缓存 | UTF-8中文兼容 | 隐私数据环境变量隔离
+# ==============================================================================
 from dotenv import load_dotenv
 
 load_dotenv()
@@ -456,7 +461,7 @@ def api_chat(sid):
 
     try:
         # 🔥 必做优化：强制RAG触发，优先本地知识库
-        prompt = f"请严格使用本地知识库回答，知识库无内容再使用通用知识：{msg}"
+        prompt = f"{msg}"
         ans = create_agent(sid).invoke({"input": prompt})["output"]
 
         def generate():
@@ -476,6 +481,6 @@ def api_chat(sid):
 # 启动服务
 # ==========================================================
 if __name__ == '__main__':
-    logger.info("🚀 智谱AI助手启动成功！")
+    logger.info("🚀 知禾AI助手启动成功！")
     logger.info("🌐 访问地址：http://127.0.0.1:5000")
     app.run(host="0.0.0.0", port=5000, debug=False)

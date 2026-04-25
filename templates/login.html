@@ -2,26 +2,164 @@
 <html lang="zh-CN">
 <head>
     <meta charset="UTF-8">
-    <title>登录 - 智谱AI助手</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>登录 - 知禾智能AI助手</title>
     <style>
-        *{margin:0;padding:0;box-sizing:border-box;font-family: "Microsoft YaHei";}
-        body{background:#f7f8fa;display:flex;align-items:center;justify-content:center;height:100vh;}
-        .login-box{width:380px;background:#fff;padding:40px;border-radius:16px;box-shadow:0 2px 20px rgba(0,0,0,0.05);}
-        h2{text-align:center;margin-bottom:30px;color:#165DFF;font-size:20px;}
-        input{width:100%;height:46px;margin-bottom:20px;padding:0 16px;border:1px solid #e5e6eb;border-radius:8px;outline:none;font-size:15px;}
-        input:focus{border-color:#165DFF;}
-        button{width:100%;height:46px;background:#165DFF;color:#fff;border:none;border-radius:8px;font-size:16px;cursor:pointer;}
-        button:hover{background:#0E42D2;}
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "PingFang SC", "Microsoft YaHei", sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #f0f4ff 0%, #f7f8fa 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+        }
+
+        .login-box {
+            width: 420px;
+            background: #ffffff;
+            padding: 50px 40px;
+            border-radius: 20px;
+            box-shadow: 0 8px 32px rgba(22, 93, 255, 0.08);
+        }
+
+        .login-title {
+            text-align: center;
+            margin-bottom: 40px;
+            color: #165DFF;
+            font-size: 26px;
+            font-weight: 600;
+            letter-spacing: 1px;
+        }
+
+        .input-item {
+            margin-bottom: 22px;
+        }
+
+        input {
+            width: 100%;
+            height: 52px;
+            padding: 0 20px;
+            border: 1px solid #e5e6eb;
+            border-radius: 12px;
+            outline: none;
+            font-size: 15px;
+            background: #fcfcfd;
+            transition: all 0.25s ease;
+        }
+
+        input:focus {
+            background: #ffffff;
+            border-color: #165DFF;
+            box-shadow: 0 0 0 3px rgba(22, 93, 255, 0.1);
+        }
+
+        /* 记住密码+忘记密码 行布局 */
+        .extra-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: 8px 0 26px 0;
+            font-size: 14px;
+        }
+
+        .remember-me {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            color: #4e5969;
+            cursor: pointer;
+        }
+
+        /* 自定义复选框样式 */
+        .remember-me input[type="checkbox"] {
+            width: 16px;
+            height: 16px;
+            accent-color: #165DFF;
+            cursor: pointer;
+        }
+
+        .forget-pwd {
+            color: #165DFF;
+            text-decoration: none;
+            font-weight: 500;
+            cursor: pointer;
+        }
+
+        .forget-pwd:hover {
+            text-decoration: underline;
+        }
+
+        .login-btn {
+            width: 100%;
+            height: 52px;
+            background: linear-gradient(135deg, #165DFF 0%, #0E42D2 100%);
+            color: #ffffff;
+            border: none;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            box-shadow: 0 4px 12px rgba(22, 93, 255, 0.2);
+        }
+
+        .login-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(22, 93, 255, 0.25);
+        }
+
+        .register-tip {
+            text-align: right;
+            margin-top: 22px;
+            font-size: 14px;
+            color: #6b7280;
+        }
+
+        .register-tip a {
+            color: #165DFF;
+            text-decoration: none;
+            font-weight: 500;
+            margin-left: 4px;
+        }
+
+        .register-tip a:hover {
+            text-decoration: underline;
+        }
     </style>
 </head>
 <body>
     <div class="login-box">
-        <h2>智谱AI助手 登录</h2>
+        <h2 class="login-title">知禾 AI助手 登录</h2>
         <form method="post">
-            <input type="text" name="username" placeholder="请输入账号" value="admin">
-            <input type="password" name="password" placeholder="请输入密码" value="123456">
-            <button type="submit">登录</button>
+            <div class="input-item">
+                <input type="text" name="username" placeholder="请输入账号" value="admin">
+            </div>
+            <div class="input-item">
+                <input type="password" name="password" placeholder="请输入密码" value="123456">
+            </div>
+
+            <!-- 记住密码 + 忘记密码 新增区域 -->
+            <div class="extra-row">
+                <label class="remember-me">
+                    <input type="checkbox" checked>
+                    记住账号密码
+                </label>
+                <span class="forget-pwd" onclick="alert('忘记密码功能开发中，联系管理员重置')">忘记密码？</span>
+            </div>
+
+            <button class="login-btn" type="submit">立即登录</button>
         </form>
+
+        <div class="register-tip">
+            还没有账号？
+            <a href="javascript:alert('注册功能开发中，敬请期待')">立即注册</a>
+        </div>
     </div>
 </body>
 </html>
